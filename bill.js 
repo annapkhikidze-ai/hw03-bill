@@ -1,0 +1,33 @@
+// bill.js - რესტორნის ანგარიშის განაწილება მეგობრებს შორის
+
+const billText = "87";
+const friends = 4;
+const wallet = 25;
+
+// ტექსტად მოსული ანგარიშის გადაყვანა რიცხვში
+const bill = Number(billText);
+
+// ნაშთის და თითოეული მეგობრის მთელი წილის გამოთვლა
+const leftover = bill % friends;
+const eachShare = (bill - leftover) / friends;
+
+console.log("მთლიანი ანგარიში:", bill);
+console.log("მეგობრების რაოდენობა:", friends);
+console.log("თითოეული იხდის (მთელი რიცხვი):", eachShare);
+console.log("დარჩენილი ნაშთი:", leftover);
+
+// შემოწმება: მეგობრების რაოდენობა ლუწია თუ კენტი (% და === გამოყენებით)
+const isEvenFriends = friends % 2 === 0;
+console.log("მეგობრების რაოდენობა ლუწია:", isEvenFriends);
+
+// შემოწმება: ნაშთი არ რჩება (ზუსტად იყოფა)
+const isSplitEvenly = leftover === 0;
+console.log("ანგარიში თანაბრად იყოფა ნაშთის გარეშე:", isSplitEvenly);
+
+// კომბინირებული შემოწმება (&&): საფულეში საკმარისი თანხაა და ანგარიში 0-ზე მეტია
+const canPay = wallet >= eachShare && bill > 0;
+console.log("საფულეში საკმარისი თანხაა და ანგარიში 0-ზე მეტია:", canPay);
+
+// Number("ten")-ის შემოწმება
+console.log('Number("ten") შედეგი:', Number("ten"));
+// კომენტარი: Number("ten") აჩვენებს NaN-ს (Not-a-Number), რადგან სიტყვა "ten" არ წარმოადგენს ციფრებით ჩაწერილ რიცხვს და JavaScript-ს არ შეუძლია მისი მათემატიკურ რიცხვად გარდაქმნა.
